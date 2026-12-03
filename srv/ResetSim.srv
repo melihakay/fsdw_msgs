@@ -1,0 +1,8 @@
+# Reset the simulation (/fsw/sim/reset), optionally changing track and RNG seed.
+
+string track       # Empty string keeps the currently loaded track
+bool has_seed      # True to override the RNG seed with the value below
+uint64 seed        # New RNG seed (ignored when has_seed is false)
+---
+bool success
+string message

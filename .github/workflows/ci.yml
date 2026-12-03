@@ -1,0 +1,59 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build-and-test:
+    strategy:
+      fail-fast: false
+      matrix:
+        ros_distro: [jazzy, humble]
+    runs-on: ubuntu-latest
+    container:
+      image: osrf/ros:${{ matrix.ros_distro }}-ros-base
+    steps:
+      - name: Checkout fsw_msgs
+        uses: actions/checkout@v4
+        with:
+          path: ws/src/fsw_msgs
+
+      - name: Install ROS dependencies
+        shell: bash
+        run: |
+          apt-get update
+          rosdep update
+          rosdep install --from-paths ws/src --ignore-src -r -y
+
+      - name: Build fsw_msgs
+        shell: bash
+        run: |
+          source /opt/ros/${{ matrix.ros_distro }}/setup.bash
+          cd ws
+          colcon build --packages-select fsw_msgs --cmake-args -DBUILD_TESTING=ON
+
+      - name: Test and verify generated interfaces
+        shell: bash
+        run: |
+          source /opt/ros/${{ matrix.ros_distro }}/setup.bash
+          source ws/install/setup.bash
+          cd ws
+          colcon test --packages-select fsw_msgs
+          colcon test-result --verbose
+          python3 -c "
+          import fsw_msgs.msg as m
+          import fsw_msgs.srv as s
+          for name in ('AsStatus', 'BoundingBox2D', 'BoundingBox2DArray', 'BoundingBox3D', 'BoundingBox3DArray',
+                       'CanBusStats', 'Cone', 'ConeArray', 'ControlCommand', 'EcuState', 'GnssHeading',
+                       'GnssStatus', 'LapResult', 'ManualCommand', 'Mission', 'RaceEvent', 'RaceState',
+                       'SimStatus', 'SteeringAngle', 'Trajectory', 'TrajectoryPoint', 'VehicleState', 'WheelSpeeds'):
+              cls = getattr(m, name)
+              cls()
+          for name in ('ResetSim', 'SetDriveMode', 'SetPerceptionMode', 'SetTargetSpeed'):
+              cls = getattr(s, name)
+              cls.Request()
+              cls.Response()
+          print('All fsw_msgs interfaces instantiated cleanly.')
+          "

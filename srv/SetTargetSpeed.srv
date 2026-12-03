@@ -1,0 +1,7 @@
+# Configure auto-follow speed and lateral acceleration cap (/fsw/sim/set_target_speed).
+
+float64 target_speed       # Target longitudinal speed (m/s, must be >= 0)
+float64 max_lateral_accel  # Lateral acceleration cap for curvature limit (m/s^2, > 0; 0 = keep current)
+---
+bool success
+string message
