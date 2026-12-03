@@ -13,7 +13,7 @@ jobs:
         ros_distro: [jazzy, humble]
     runs-on: ubuntu-latest
     container:
-      image: osrf/ros:${{ matrix.ros_distro }}-ros-base
+      image: ros:${{ matrix.ros_distro }}-ros-base
     steps:
       - name: Checkout fsw_msgs
         uses: actions/checkout@v4

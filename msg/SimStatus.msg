@@ -1,8 +1,8 @@
 # Simulator orchestrator status published on /fsw/sim/status.
 
-uint8 CLOCK_STEP_SYNCED = 0
-uint8 CLOCK_PACED = 1
-uint8 CLOCK_REALTIME = 2
+uint8 CLOCK_MODE_STEP_SYNCED = 0
+uint8 CLOCK_MODE_PACED = 1
+uint8 CLOCK_MODE_REALTIME = 2
 
 uint8 DRIVE_MANUAL = 0
 uint8 DRIVE_AUTO_FOLLOW = 1
