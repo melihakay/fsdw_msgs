@@ -1,4 +1,4 @@
-# State of the emulated vehicle ECU in CAN mode, mirrored on /fsw/ecu/state.
+# State of the emulated vehicle ECU in CAN mode, mirrored on /fsdw/ecu/state.
 
 std_msgs/Header header
 

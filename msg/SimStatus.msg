@@ -1,4 +1,4 @@
-# Simulator orchestrator status published on /fsw/sim/status.
+# Simulator orchestrator status published on /fsdw/sim/status.
 
 uint8 CLOCK_MODE_STEP_SYNCED = 0
 uint8 CLOCK_MODE_PACED = 1

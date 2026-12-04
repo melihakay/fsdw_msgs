@@ -1,5 +1,5 @@
 # 3D oriented bounding box label in parent header.frame_id (nuScenes-style schema).
-# Uses the same color enum values as fsw_msgs/Cone.
+# Uses the same color enum values as fsdw_msgs/Cone.
 
 int32 cone_id -1                 # Ground-truth cone ID (-1 if not a cone)
 uint8 color                      # Cone color class (matches Cone.COLOR_*)

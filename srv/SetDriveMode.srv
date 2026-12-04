@@ -1,4 +1,4 @@
-# Switch who drives the vehicle at runtime (/fsw/sim/set_drive_mode).
+# Switch who drives the vehicle at runtime (/fsdw/sim/set_drive_mode).
 # Mode values match SimStatus.DRIVE_*.
 
 uint8 DRIVE_MANUAL = 0

@@ -1,5 +1,5 @@
 # Discrete race control, penalty, deadline-miss, or fault-injection event.
-# Published on /fsw/race/events.
+# Published on /fsdw/race/events.
 
 uint8 EVENT_UNKNOWN = 0
 uint8 EVENT_START = 1

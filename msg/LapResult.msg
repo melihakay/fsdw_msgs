@@ -1,4 +1,4 @@
-# Summary emitted on /fsw/race/laps when a lap is completed.
+# Summary emitted on /fsdw/race/laps when a lap is completed.
 
 std_msgs/Header header
 

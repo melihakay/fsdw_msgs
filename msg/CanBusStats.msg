@@ -1,4 +1,4 @@
-# SocketCAN / vcan bus health statistics published on /fsw/ecu/bus_stats.
+# SocketCAN / vcan bus health statistics published on /fsdw/ecu/bus_stats.
 
 std_msgs/Header header
 

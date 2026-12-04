@@ -1,5 +1,5 @@
 # Live race control state and scoring counters.
-# Published on /fsw/race/state (forbidden to team stacks during benchmarks).
+# Published on /fsdw/race/state (forbidden to team stacks during benchmarks).
 
 uint8 STATUS_IDLE = 0
 uint8 STATUS_ARMED = 1

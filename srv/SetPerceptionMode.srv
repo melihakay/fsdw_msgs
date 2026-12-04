@@ -1,4 +1,4 @@
-# Switch what the team stack receives at runtime (/fsw/sim/set_perception_mode).
+# Switch what the team stack receives at runtime (/fsdw/sim/set_perception_mode).
 # Mode values match SimStatus.PERCEPTION_*.
 
 uint8 PERCEPTION_RAW = 0

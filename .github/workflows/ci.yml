@@ -15,10 +15,10 @@ jobs:
     container:
       image: ros:${{ matrix.ros_distro }}-ros-base
     steps:
-      - name: Checkout fsw_msgs
+      - name: Checkout fsdw_msgs
         uses: actions/checkout@v4
         with:
-          path: ws/src/fsw_msgs
+          path: ws/src/fsdw_msgs
 
       - name: Install ROS dependencies
         shell: bash
@@ -27,12 +27,12 @@ jobs:
           rosdep update
           rosdep install --from-paths ws/src --ignore-src -r -y
 
-      - name: Build fsw_msgs
+      - name: Build fsdw_msgs
         shell: bash
         run: |
           source /opt/ros/${{ matrix.ros_distro }}/setup.bash
           cd ws
-          colcon build --packages-select fsw_msgs --cmake-args -DBUILD_TESTING=ON
+          colcon build --packages-select fsdw_msgs --cmake-args -DBUILD_TESTING=ON
 
       - name: Test and verify generated interfaces
         shell: bash
@@ -40,11 +40,11 @@ jobs:
           source /opt/ros/${{ matrix.ros_distro }}/setup.bash
           source ws/install/setup.bash
           cd ws
-          colcon test --packages-select fsw_msgs
+          colcon test --packages-select fsdw_msgs
           colcon test-result --verbose
           python3 -c "
-          import fsw_msgs.msg as m
-          import fsw_msgs.srv as s
+          import fsdw_msgs.msg as m
+          import fsdw_msgs.srv as s
           for name in ('AsStatus', 'BoundingBox2D', 'BoundingBox2DArray', 'BoundingBox3D', 'BoundingBox3DArray',
                        'CanBusStats', 'Cone', 'ConeArray', 'ControlCommand', 'EcuState', 'GnssHeading',
                        'GnssStatus', 'LapResult', 'ManualCommand', 'Mission', 'RaceEvent', 'RaceState',
@@ -55,5 +55,5 @@ jobs:
               cls = getattr(s, name)
               cls.Request()
               cls.Response()
-          print('All fsw_msgs interfaces instantiated cleanly.')
+          print('All fsdw_msgs interfaces instantiated cleanly.')
           "
